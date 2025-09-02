@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .container2{
+            background-color: #ccc;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Eventos</h1>
+    <div id="container">
+        <button id="btn1">botao 1</button>
+        <button id="btn2" onclick="console.log('click com atributo onclick')">botao 2</button>
+        <button id="btn3">botao 3</button>
+    </div>
+    <hr>
+    <h1>Delegação de eventos</h1>
+    <div class="container2">
+        <button>Botao 1</button>
+        <button>Botao 2</button>
+        <button>Botao 3</button>
+    </div>
+
+    <script>
+        const btn1 = document.getElementById("btn1")
+        const btn2 = document.getElementById("btn2")
+        const btn3 = document.getElementById("btn3")
+
+        function clicou() {
+            console.log("clock funcao clicou")
+        }
+
+        btn1.onclick = function () {
+            console.log("clock btn1 funcao anonima")
+        }
+        btn1.onclick = clicou 
+        // essa função ira substituir a anterior
+
+        btn2.onclick = function () {
+            console.log("funcao anonima no btn2")
+        }
+        // substituirá tambem a função passado por atributo
+
+        btn2.addEventListener("click", clicou)
+
+        btn2.addEventListener("click", function(){
+            console.log("click funcao anonima")
+        })
+        // ambas funções serão execultadas ao apertar o botao 2, a de onclick e as de addEventListener
+
+        // addEventListener pode receber um terceiro parametro, um boleano
+        // false(PADRAO) = o evente se propagará de dentro pra fora do document    (btn > div > body > html)
+        // true = o evento se propagará de fora pra dentro                         (html > body > div > btn)
+        // nao importa a ondem no codigo, seguem a ordem do documento 
+
+        document.addEventListener("click", function(e){
+            console.log("clicou no document")
+            console.log(e.target)
+            console.log(e.currentTarget)
+            console.log(this)
+        })
+
+        btn3.addEventListener("click", function(evt){
+            console.log(evt)
+            evt.stopPropagation()
+            console.log("clicou no btn3")
+        })
+        // ao nomear a função temos acesso ao botao como objeto do tipo evento e podemos parar a propagação 
+
+        const container = document.getElementById("container")
+        container.addEventListener("click", function(){
+            console.log("clicou no container")
+        }, true)
+        // com true colocamos o container pra ser ativado de fora pra dentro, ou seja, será ativado primeiro
+
+        const container2 = document.querySelector(".container2")
+        const btns = document.querySelectorAll(".container2 button");
+        // btns é uma nodelist, nao pode receber função como button, precisa do indice
+        /*
+        btns[0].addEventListener("click", function(e){
+            e.stopPropagation()
+            console.log("clicou em btn1")
+        })
+        btns[1].addEventListener("click", function(e){
+            e.stopPropagation()
+            console.log("clicou em btn2")
+        })
+        btns[2].addEventListener("click", function(e){
+            e.stopPropagation()
+            console.log("clicou em btn3")
+        })
+        */
+
+        // transformar a nodeList em um array e a partir dela chamar o metodo forEach
+        /*
+        [...btns].forEach( btn => {
+            btn.addEventListener("click", function (e) {
+                e.stopPropagation()
+                console.log(e.target)
+            })
+        })
+        */
+
+        container2.addEventListener("click", (e) => {
+            // e.stopPropagation()
+            console.log("clicou no container2")
+            console.log(e.target)
+            console.log(e.currentTarget)
+            console.log(this)
+            if(e.target.nodeName === "BUTTON"){
+                // console.log(e.target)
+            }
+        })
+        // o target é o elemento que disparou a função e o currentTarget é o elemento que a função estiver atrelada
+        // em uma function normal o this é dinamico, segue o currentTarget
+        // em uma arow function o this é o estatico, mantem o de fora da função
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <ul id="list">
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+            <li>Item 4</li>
+            <li>Item 5</li>
+        </ul>
+    </div>
+
+    <script>
+        // NodeList é retornada pelo querySelectorAll
+        const nodelist = document.querySelectorAll("#list li")
+        // HTMLCollection é retornado por getElementBy
+        const collection = document.getElementById("list").getElementsByTagName("li")
+
+        console.log(nodelist)
+        console.log(collection)
+
+        // NodeList é fixo, uma vez que voce guardar um valor dentro dele voce nao poderá altera-lo
+        // HTMLCollection pode ser atualizado 
+
+        document.querySelector("#list").innerHTML += "<li> Item 6 </li>"
+
+        console.log(nodelist)
+        console.log(collection)        
+        
+        document.getElementById("list").innerHTML += "<li> Item 7 </li>"
+
+        console.log(nodelist)
+        console.log(collection)
+
+        document.getElementById("list").innerHTML = ""
+
+        console.log(nodelist)
+        console.log(collection)
+    </script>
+</body>
+
+</html>

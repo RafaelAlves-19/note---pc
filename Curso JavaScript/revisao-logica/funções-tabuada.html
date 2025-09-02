@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt - br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1> Funções - tabuada </h1>
+
+    <button onclick="mostrarTabuada()"> Mostrar tabuada </button>
+    <button onclick="limparTabuada()"> Limpar tabuada</button>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById("output")
+
+        function mostrarTabuada() {
+
+            let n = parseFloat (prompt("Digite um número"))
+            let msg = ""
+
+            for (let i = 0; i <= 1000; i++) {
+                if(i === 11){
+                    break
+                    // break sai do loop mas continua a função, e return sai da função 
+                    // essa tabuada vai de 0 a 1000, coloquei esse break para ir so de 0 a 10
+                }
+                msg += `${n} x ${i} = ${(i * n)} <br>`
+            }
+
+            output.innerHTML = msg
+        }
+
+        function limparTabuada() {
+            output.innerHTML = ""
+        }
+
+    </script>
+</body>
+
+</html>

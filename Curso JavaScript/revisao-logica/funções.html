@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt - br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1> Funções </h1>
+
+    <script>
+
+        // funções sao blocos de codigos reaproveitaveis 
+        // podem ser usadas mais de uma vez passando parametros diferentes 
+
+        // declaração de função
+
+        function ola(){
+            document.write("ola mundo")
+        }
+
+        // apos criar a função voce tem que executa-la:
+
+        ola()
+
+        // expressão de função
+        const ola2= function () {
+            console.log("ola mundo de function expression")
+        }
+
+        ola2() 
+
+        // arrow function
+        const ola3 = () => {
+            console.log("ola mundo de arrow function")
+        }
+
+        ola3()
+
+        // retorno de valores
+
+        function obtemDiaSemana() {
+            return new Date().getDay()
+        }
+
+        // getDay retorna o dia da semana, sendo o 0 para o domingo e 6 para o sabado
+
+        let dia = obtemDiaSemana()
+        console.log(dia)
+
+        console.log(obtemDiaSemana())
+
+        // funções que recebem valores
+
+        // quando voce precisar passar valores para função eles devem ser passados no parenteses 
+
+        function somar(n1 = 0, n2 = 0) {
+            // o "= 0" serve para nao dar erro se for passado apenas um ou nenhum parametro
+            return n1 + n2
+        }
+
+        let soma = somar(3, 5)
+        // o n1 receberá 3 e o n2 receberá 5
+
+        console.log(soma)
+
+        // pode-se ainda fazer de uma maneira mais direta:
+        console.log(somar(8, 6))
+        console.log(somar(10))
+
+    </script>
+</body>
+
+</html>

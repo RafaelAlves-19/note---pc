@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .container2 {
+            background: #ccc;
+            padding: 15px;    
+        }
+
+        .container2 p {
+            border: 1px solid red;
+            padding: 10px;
+            margin: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>teste DOM</h1>
+
+    <!-- beforebegin -->
+    <div class="container2">
+        <!-- afterbegin -->
+        <p>paragrafo 1</p>
+        <p>paragrafo 2</p>
+        <p>paragrafo 3</p>
+        <!-- beforeend -->
+    </div>
+    <!-- afterend -->
+
+    <div class="container">
+        <p>teste 1</p>
+        <p>lorem <a href="#"> link </a> jkasbkjask djas </p>
+        <p>teste 2</p>
+
+        <h2>Lista</h2>
+        <ul>
+            <li>item 1</li>
+            <li>item 2
+                <ul>
+                    <li>item 2.a</li>
+                    <li>item 2.b</li>
+                    <li>item 2.c</li>
+                    <li></li>
+                </ul>
+            </li>
+            <li>item <a href="#">link</a></li>
+        </ul>
+    </div>
+    <script>
+
+        const title = document.createElement("h1")
+        const atributo = document.createAttribute("id")
+        atributo.value = "title1"
+        title.setAttributeNode(atributo)
+
+        title.setAttribute("title", "title inserido dinamicamente")
+        title.setAttribute("style", "color: red")
+
+        const text = document.createTextNode("Criar nós no DOM")
+        title.appendChild(text)
+
+        title.textContent = "texto inserido com textContent"
+
+        console.log(title)
+
+        document.querySelector(".container").appendChild(title)
+
+        // APPENED E PREPEND
+
+        // append coloca apos o ultimo filho e prepend antes do primeiro
+        // funciona com nos e textos e aceita mais que um parametro 
+
+        // document.querySelector(".container").append(title)
+        // document.querySelector(".container").prepend(title, "texto novo")
+
+        // INSERTBEFORE
+
+        const title2 = document.createElement("h1")
+        title2.textContent = "titulo 2"
+        const list = document.querySelector("ul")
+
+        const container = document.querySelector(".container")
+        
+        // insertBefore passa o parametro e diz antes de que ele deve entrar
+
+        container.insertBefore(title2, list)
+        container.insertBefore(title2, container.firstChild)
+        
+        // ao adicionar um elemento que ja esta na pagina o que acontece é trocar de lugar
+        // para adicionar um ja existente temos que clonar o elemento 
+
+        const h2 = document.querySelector("h2")
+        let sublevel = document.querySelector("ul ul")
+        sublevel = sublevel.cloneNode(true)
+        // o true é pra falar que é com tudo que ja tem nele e nao apenas a estrutura 
+
+        container.insertBefore(sublevel, h2.nextElementSibling)
+
+        // AFTER E BEFORE
+
+        const segundoParagrafo = container.firstElementChild.nextElementSibling.nextElementSibling
+        // temos que usar o nextElementSibling duas vezes por conta da adição do "titulo 2"
+
+        // com o elemento selecionado, o before insere antes dele e o after apos ele 
+        // aceita mais de um parametro, sendo elementos ou nos
+
+        segundoParagrafo.before("texto inserido com before")
+        segundoParagrafo.after("texto inserido com after")
+
+        // INSERT
+
+        const container2 = document.querySelector(".container2")
+
+        // beforebegin, afterbegin, beforeend, afterend
+        // primeiro onde e depois o html em forma de texto
+
+        container2.insertAdjacentHTML("beforebegin", "<b> texto inserido </b>")
+        container2.insertAdjacentHTML("afterbegin", "<b> texto inserido 2 </b>")
+        container2.insertAdjacentHTML("beforeend", "<b> texto inserido 3 </b>")
+        container2.insertAdjacentHTML("afterend", "<b> texto inserido 4 </b>")
+
+        // o insertAdjacentText coloca direto o texto, sem o html
+
+        /*
+        container2.insertAdjacentText("beforebegin", " texto inserido 5")
+        container2.insertAdjacentText("afterbegin", " texto inserido 6")
+        container2.insertAdjacentText("beforeend", " texto inserido 7")
+        container2.insertAdjacentText("afterend", " texto inserido 8")
+        */
+
+        // insertAdjacentElement adiciona apenas elementos
+
+        const em = document.createElement("em")
+        em.textContent = "texto com enfase"
+        container2.insertAdjacentElement("beforeend", em)
+
+        // REMOVE
+
+        // escolher o elemento que deseja remover e coloca .remove()
+        // list.remove()
+        // parentNode.removeChild(list)
+        list.parentElement.removeChild(list)
+
+        // REPLACE
+
+        // primeiro quem ficará no lugar e depois quem será substituido 
+
+        const parent = document.body
+        const novo = container.querySelector("h1")
+        const velho = document.querySelector("h1")
+
+        parent.replaceChild(novo, velho)
+
+
+    </script>
+</body>
+
+</html>

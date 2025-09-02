@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt - br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+
+<body>
+
+    <script>
+        let numero = prompt("Digite um número")
+
+        document.write("versão iniciante: <br>")
+
+        document.write(`${numero} x 1 = ${(1 * numero)} <br>`)
+        document.write(`${numero} x 2 = ${(2 * numero)} <br>`)
+        document.write(`${numero} x 3 = ${(3 * numero)} <br>`)
+        document.write(`${numero} x 4 = ${(4 * numero)} <br>`)
+        document.write(`${numero} x 5 = ${(5 * numero)} <br>`)
+        document.write(`${numero} x 6 = ${(6 * numero)} <br>`)
+        document.write(`${numero} x 7 = ${(7 * numero)} <br>`)
+        document.write(`${numero} x 8 = ${(8 * numero)} <br>`)
+        document.write(`${numero} x 9 = ${(9 * numero)} <br>`)
+        document.write(`${numero} x 10 = ${(10 * numero)} <br>`)
+
+        let indice = 0
+
+        document.write("<br>")
+        document.write("loop com while: <br>")
+
+        // while
+        
+        // enquanto a condição passada no parenteses for verdadeira ele continuará o loop
+        // cuidado para nao criar um loop infinito !!!
+
+        while(indice <= 10){
+            document.write(`${numero} x ${indice} = ${(indice * numero)} <br>`)
+            indice++
+        }
+
+        document.write("<br>")
+        document.write("loop com do while: <br>")
+
+        // do while 
+
+        // o loop é obrigado a ser passado pelo menos uma vez 
+
+        indice = 0
+
+        do {
+            document.write(`${numero} x ${indice} = ${(indice * numero)} <br>`)
+            indice++
+        } while (indice <= 10)
+
+        document.write("<br>")
+        document.write("loop com for: <br>")
+
+        // for 
+
+        // no parenteses voce cria a variavel, passa a condição de saida e molda a forma que ela sairá do loop
+
+        for(let j = 0; j <= 10; j++){
+            document.write(`${numero} x ${j} = ${(j * numero)} <br>`)
+        }
+
+    </script>
+</body>
+
+</html>
